@@ -10,6 +10,17 @@ The app isn't code-signed, so Windows may say the publisher is unknown. Choose *
 
 To uninstall: Windows Settings > Apps > Installed apps > Heft.
 
+## Keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| Ctrl+F | Search |
+| Space | Tick or untick the selected file |
+| Shift+click a tick box | Tick a range |
+| Enter or double-click | Show in File Explorer |
+| Delete | Delete the ticked files, or the selected one (asks first) |
+| F5 | Rescan |
+
 ## Build it yourself
 
 ```powershell
@@ -27,6 +38,9 @@ Tests (they only delete dummy files they create): `dotnet run --project Heft.Tes
 - `Heft/Core`: scanner, search and deleting. `MftScanner.cs` is the fast scan, `FolderWalker.cs` the fallback, `Protected.cs` decides what counts as a Windows system file.
 - `Heft`: the window.
 - `installer`: the installer script.
-- `PROJECT_BRIEF.md`: what the app does and why, plus keyboard shortcuts.
 
 Only the scanner runs as administrator, as a hidden second process that can do nothing but read a drive's file index. The window and all deleting run as a normal program.
+
+## License
+
+[MIT](LICENSE). Heft comes with no warranty, so check what you've ticked before you delete it.
